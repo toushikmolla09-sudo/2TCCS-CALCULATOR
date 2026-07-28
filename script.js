@@ -525,3 +525,41 @@ function setView(mode) {
 
 viewDesktopBtn.addEventListener('click', () => setView('desktop'));
 viewMobileBtn.addEventListener('click', () => setView('mobile'));
+
+/* -------------------------------------------------------------------------
+   Security / DevTools Deterrent
+   Disables right-click and common Inspect Element keyboard shortcuts.
+   ------------------------------------------------------------------------- */
+
+// 1. Disable Right-Click (Context Menu)
+document.addEventListener('contextmenu', function(event) {
+  event.preventDefault();
+});
+
+// 2. Disable Keyboard Shortcuts
+document.addEventListener('keydown', function(event) {
+  // Prevent F12
+  if (event.key === 'F12' || event.keyCode === 123) {
+    event.preventDefault();
+  }
+  
+  // Prevent Ctrl+Shift+I (Inspect) / Cmd+Opt+I (Mac)
+  if ((event.ctrlKey || event.metaKey) && event.shiftKey && (event.key === 'I' || event.key === 'i')) {
+    event.preventDefault();
+  }
+  
+  // Prevent Ctrl+Shift+J (Console) / Cmd+Opt+J (Mac)
+  if ((event.ctrlKey || event.metaKey) && event.shiftKey && (event.key === 'J' || event.key === 'j')) {
+    event.preventDefault();
+  }
+  
+  // Prevent Ctrl+Shift+C (Inspect Element selection tool) / Cmd+Opt+C (Mac)
+  if ((event.ctrlKey || event.metaKey) && event.shiftKey && (event.key === 'C' || event.key === 'c')) {
+    event.preventDefault();
+  }
+  
+  // Prevent Ctrl+U (View Page Source) / Cmd+Opt+U (Mac)
+  if ((event.ctrlKey || event.metaKey) && (event.key === 'U' || event.key === 'u')) {
+    event.preventDefault();
+  }
+});
