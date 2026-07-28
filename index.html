@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Two-Way Slab Design | IS 456:2000</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="viewport-stage" id="viewportStage">
+    <div class="app-shell" id="appShell">
+
+      <!-- Top nav bar -->
+      <nav class="topbar">
+        <div class="topbar-left">
+          <div class="brand-mark">
+            <img src="LOGO - Copy (2).jpg" alt="2TCCS Logo" class="brand-logo" />
+            <span>2TCCS</span>
+          </div>
+          <span class="topbar-divider"></span>
+          <span class="topbar-module">Two-Way Slab Design</span>
+        </div>
+        <div class="topbar-right">
+          <div class="view-toggle" role="group" aria-label="Preview layout">
+            <button type="button" id="viewDesktopBtn" class="view-btn active" aria-pressed="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="1.5"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Desktop
+            </button>
+            <button type="button" id="viewMobileBtn" class="view-btn" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="10.5" y1="18" x2="13.5" y2="18"/></svg>
+              Mobile
+            </button>
+          </div>
+          <span class="code-badge">IS 456 : 2000</span>
+          <button type="button" id="printBtnTop" class="print-btn-top" title="Print report">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print
+          </button>
+        </div>
+      </nav>
+
+      <!-- Hero -->
+      <header class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Reinforced Concrete &middot; Slab Module</p>
+          <h1>Two-Way Slab Design Calculator</h1>
+          <p class="subtitle">
+            Bending moment coefficients (Table 26), preliminary reinforcement, deflection control
+            (Cl. 23.2) and one-way shear check (Cl. 40) for rectangular slab panels — per IS 456:2000.
+          </p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 220 160" class="slab-diagram">
+            <defs>
+              <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#c9d6ec" stroke-width="2"/>
+              </pattern>
+            </defs>
+            <rect x="18" y="14" width="184" height="120" fill="#eef3fb" stroke="#9db4d8" stroke-width="2" rx="3"/>
+            <rect x="10" y="8" width="200" height="8" fill="url(#hatch)"/>
+            <rect x="10" y="140" width="200" height="8" fill="url(#hatch)"/>
+            <rect x="4" y="8" width="8" height="140" fill="url(#hatch)"/>
+            <rect x="208" y="8" width="8" height="140" fill="url(#hatch)"/>
+            <line x1="18" y1="74" x2="202" y2="74" stroke="#1E63E9" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <line x1="110" y1="14" x2="110" y2="134" stroke="#0EA5A0" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="110" y="150" text-anchor="middle" class="dim-label">ly</text>
+            <text x="6" y="78" text-anchor="middle" class="dim-label" transform="rotate(-90 6 78)">lx</text>
+          </svg>
+        </div>
+      </header>
+
+      <main class="grid">
+        <!-- Input panel -->
+        <section class="panel input-panel">
+          <div class="panel-head">
+            <h2>Input Parameters</h2>
+          </div>
+          <form id="slab-form">
+
+            <div class="field-group">
+              <p class="group-label">Geometry</p>
+              <div class="field-row">
+                <label>
+                  Shorter span, l<sub>x</sub> (m)
+                  <input type="number" id="lx" value="4.5" step="0.1" min="1" required />
+                </label>
+                <label>
+                  Longer span, l<sub>y</sub> (m)
+                  <input type="number" id="ly" value="5.5" step="0.1" min="1" required />
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <p class="group-label">Loading</p>
+              <div class="field-row">
+                <label>
+                  Dead load (kN/m&sup2;)
+                  <input type="number" id="deadLoad" value="3.5" step="0.1" min="0" required />
+                </label>
+                <label>
+                  Live load (kN/m&sup2;)
+                  <input type="number" id="liveLoad" value="3.0" step="0.1" min="0" required />
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <p class="group-label">Panel &amp; Support Condition (IS 456 Table 26)</p>
+              <div class="field-row stack">
+                <label>
+                  Support type
+                  <select id="supportType">
+                    <option value="restrained">Restrained (continuous / monolithic)</option>
+                    <option value="simply">Simply supported (no restraint)</option>
+                  </select>
+                </label>
+                <label>
+                  Panel type &mdash; edge condition
+                  <select id="position">
+                    <option value="interior">1. Interior panel</option>
+                    <option value="edge">2. One short edge discontinuous</option>
+                    <option value="edgeLong">3. One long edge discontinuous</option>
+                    <option value="corner">4. Two adjacent edges discontinuous</option>
+                    <option value="twoShort">5. Two short edges discontinuous</option>
+                    <option value="twoLong">6. Two long edges discontinuous</option>
+                    <option value="corner3">7. Three edges discontinuous (one long edge cont.)</option>
+                    <option value="threeShortCont">8. Three edges discontinuous (one short edge cont.)</option>
+                    <option value="allDisc">9. Four edges discontinuous</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <p class="group-label">Materials &amp; Section</p>
+              <div class="field-row">
+                <label>
+                  Concrete grade, f<sub>ck</sub> (MPa)
+                  <select id="fck">
+                    <option value="20">M20</option>
+                    <option value="25" selected>M25</option>
+                    <option value="30">M30</option>
+                    <option value="35">M35</option>
+                  </select>
+                </label>
+                <label>
+                  Steel grade, f<sub>y</sub> (MPa)
+                  <select id="fy">
+                    <option value="250">Fe250</option>
+                    <option value="415" selected>Fe415</option>
+                    <option value="500">Fe500</option>
+                  </select>
+                </label>
+              </div>
+              <div class="field-row">
+                <label>
+                  Bar diameter (mm)
+                  <input type="number" id="barDia" value="10" step="1" min="6" required />
+                </label>
+                <label>
+                  Clear cover (mm)
+                  <input type="number" id="cover" value="20" step="1" min="10" required />
+                </label>
+              </div>
+              <div class="field-row">
+                <label>
+                  Provided overall depth, D (mm)
+                  <input type="number" id="providedDepth" value="150" step="5" min="50" required />
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group toggle-group">
+              <p class="group-label">Serviceability &amp; Strength Checks</p>
+              <label class="switch-row">
+                <span>
+                  Perform deflection &amp; shear check
+                  <small>Runs the full step-by-step check per Cl. 23.2 (deflection) and Cl. 40 (shear) of IS 456</small>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="runChecks" checked />
+                  <span class="slider"></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Calculate</button>
+              <button type="button" id="printBtn" class="btn-secondary">Print report</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Results -->
+        <section class="results-col">
+
+          <div class="panel summary-panel">
+            <div class="panel-head">
+              <h2>Design Summary</h2>
+              <span id="statusPill" class="status-pill">--</span>
+            </div>
+            <div id="summary" class="summary-grid"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Bending Moments</h2></div>
+            <div class="results-grid">
+              <div class="result-box">
+                <h3>Short span moment, M<sub>x</sub></h3>
+                <p id="shortMoment">--</p>
+              </div>
+              <div class="result-box">
+                <h3>Long span moment, M<sub>y</sub></h3>
+                <p id="longMoment">--</p>
+              </div>
+              <div class="result-box">
+                <h3>Negative (support) moment</h3>
+                <p id="negativeMoment">--</p>
+              </div>
+              <div class="result-box">
+                <h3>Depth Check (d)</h3>
+                <p id="effectiveDepth">--</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Reinforcement</h2></div>
+            <div class="result-box full-width">
+              <p id="reinforcementOutput">--</p>
+            </div>
+          </div>
+
+          <div id="checksPanel" class="panel checks-panel">
+            <div class="panel-head">
+              <h2>Deflection &amp; Shear Check</h2>
+              <span id="checksOverallPill" class="status-pill">--</span>
+            </div>
+            <div id="checksBody"></div>
+          </div>
+
+          <div class="panel note-panel">
+            <h3>Notes</h3>
+            <ul>
+              <li>All 9 panel/edge conditions of IS 456:2000 Table 26 are available above. &alpha;<sub>x</sub> coefficients vary with l<sub>y</sub>/l<sub>x</sub> (interpolated); &alpha;<sub>y</sub> coefficients are constant for a given case, per Table 26.</li>
+              <li>Deflection control follows Cl. 23.2.1 (basic span/depth ratio &times; modification factor from Fig. 4).</li>
+              <li>Shear check follows Cl. 40 using design shear strength &tau;<sub>c</sub> from Table 19, enhanced by k for slabs &le; 300 mm (Cl. 40.2.1.1).</li>
+              <li>Coefficients are reproduced from standard reference tables; cross-check against your copy of IS 456:2000 before final use, particularly for cases 5, 6 and 8.</li>
+              <li>These results are for preliminary sizing only &mdash; verify with complete detailing and a licensed structural engineer before construction.</li>
+            </ul>
+          </div>
+
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Two-Way Slab Design Calculator &middot; Based on IS 456:2000</span><br>
+        <span style="display:inline-block; margin-top:8px;">&copy; 2026 2TCCS. All Rights Reserved. Created by Er. Toushik.</span>
+      </footer>
+    </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
